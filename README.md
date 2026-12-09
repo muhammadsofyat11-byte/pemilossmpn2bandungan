@@ -1,2 +1,0 @@
-# pemilossmpn2bandungan
-mencoba
