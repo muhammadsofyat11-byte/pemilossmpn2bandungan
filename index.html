@@ -118,7 +118,7 @@
                     </button>
                 </form>
 
-                <!-- Tombol Setup Server Mandiri (Muncul jika di-hosting eksternal seperti Netlify tanpa config bawaan) -->
+                <!-- Tombol Setup Server Mandiri -->
                 <div id="wrap-setup-server-eksternal" class="hidden mt-5 pt-4 border-t border-slate-200 text-center">
                     <p class="text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-xl p-2.5 mb-2.5">
                         Mode Hosting Eksternal: Hubungkan konfigurasi server agar suara dari seluruh HP siswa tersinkronisasi otomatis.
@@ -281,7 +281,7 @@
                             <h3 class="text-base font-extrabold text-slate-900">Backup, Restore &amp; Pengaturan Server Online</h3>
                         </div>
                         <p class="text-xs text-slate-500 max-w-2xl">
-                            Unduh cadangan data ke file (.json), pulihkan data ke server online, atau atur kunci koneksi server untuk deployment mandiri di Netlify.
+                            Unduh cadangan data ke file (.json), pulihkan data ke server online, atau atur kunci koneksi server untuk deployment mandiri.
                         </p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2.5 shrink-0">
@@ -524,11 +524,11 @@
                 <span id="badge-status-koneksi-modal" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-700">Mengecek...</span>
             </div>
             <p class="text-xs text-slate-600 mt-3 leading-relaxed">
-                Aplikasi ini otomatis terhubung saat dijalankan di pratinjau. Jika Anda mengunggah file ini ke <strong>Netlify</strong> agar diakses ratusan HP siswa serentak, tempelkan objek konfigurasi proyek Firebase gratis Anda di bawah ini:
+                Konfigurasi server SMPN 2 Bandungan sudah tertanam di aplikasi. Anda juga dapat memperbarui objek konfigurasi JSON di bawah ini jika ingin berpindah server cadangan:
             </p>
             <div class="mt-3">
-                <label class="block text-xs font-bold text-slate-700 mb-1">Tempel Konfigurasi JSON (apiKey, authDomain, projectId, dll.):</label>
-                <textarea id="input-firebase-config-json" rows="6" placeholder='{"apiKey": "AIzaSy...", "authDomain": "pemilos-smpn2.firebaseapp.com", "projectId": "pemilos-smpn2", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'
+                <label class="block text-xs font-bold text-slate-700 mb-1">Konfigurasi JSON (apiKey, authDomain, projectId, dll.):</label>
+                <textarea id="input-firebase-config-json" rows="6" placeholder='{"apiKey": "AIzaSy...", "authDomain": "smpn2bandungan-c61ff.firebaseapp.com", "projectId": "smpn2bandungan-c61ff", "storageBucket": "...", "messagingSenderId": "...", "appId": "..."}'
                     class="w-full px-3 py-2 border border-slate-300 rounded-xl text-xs font-mono bg-slate-50 focus:border-blue-600 focus:outline-none"></textarea>
                 <p id="error-config-server" class="hidden text-xs text-red-600 font-semibold mt-1.5"></p>
             </div>
@@ -631,8 +631,16 @@
         let isCloudReady = false;
         let customExternalConfig = null;
 
-        // Untuk deployment eksternal (seperti Netlify), tempel konfigurasi di bawah jika diinginkan:
-        const NETLIFY_FIREBASE_CONFIG = null;
+        // Konfigurasi Firebase Resmi SMPN 2 BANDUNGAN (Siap Upload ke GitHub / Netlify)
+        const NETLIFY_FIREBASE_CONFIG = {
+            apiKey: "AIzaSyAxIQJSDLSOw4P8Qhtsr7XLxbJZWT6TuIc",
+            authDomain: "smpn2bandungan-c61ff.firebaseapp.com",
+            projectId: "smpn2bandungan-c61ff",
+            storageBucket: "smpn2bandungan-c61ff.firebasestorage.app",
+            messagingSenderId: "588626246867",
+            appId: "1:588626246867:web:62256c8d3d35e3f851e826",
+            measurementId: "G-9KT5SDH90S"
+        };
 
         function setCloudIndicator(status, text) {
             const badge = document.getElementById('cloud-status-badge');
@@ -659,16 +667,16 @@
         }
 
         function getActiveFirebaseConfig() {
-            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                try {
-                    return JSON.parse(__firebase_config);
-                } catch (e) {}
+            if (customExternalConfig && customExternalConfig.apiKey) {
+                return customExternalConfig;
             }
             if (NETLIFY_FIREBASE_CONFIG && NETLIFY_FIREBASE_CONFIG.apiKey) {
                 return NETLIFY_FIREBASE_CONFIG;
             }
-            if (customExternalConfig && customExternalConfig.apiKey) {
-                return customExternalConfig;
+            if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+                try {
+                    return JSON.parse(__firebase_config);
+                } catch (e) {}
             }
             return null;
         }
@@ -703,13 +711,8 @@
                 db = getFirestore(app);
                 auth = getAuth(app);
 
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    const cred = await signInWithCustomToken(auth, __initial_auth_token);
-                    currentUser = cred.user;
-                } else {
-                    const cred = await signInAnonymously(auth);
-                    currentUser = cred.user;
-                }
+                const cred = await signInAnonymously(auth);
+                currentUser = cred.user;
 
                 if (!currentUser) return;
 
@@ -718,7 +721,7 @@
             } catch (err) {
                 console.error("Gagal inisialisasi cloud:", err);
                 setCloudIndicator('OFFLINE', 'Koneksi Server Gagal');
-                tampilkanToast("Gagal terhubung ke server online. Periksa koneksi internet.");
+                tampilkanToast("Pastikan Authentication Anonymous & Firestore Rules sudah aktif di Firebase.");
             }
         }
 
@@ -728,7 +731,6 @@
             const snap = await getDoc(cfgRef);
 
             if (!snap.exists()) {
-                // Inisialisasi pertama kali di server (260 Siswa + 25 Guru/Karyawan)
                 await setDoc(cfgRef, {
                     identitas: identitas,
                     adminPass: adminPass,
@@ -774,7 +776,6 @@
         function mulaiListenerRealtime() {
             if (!currentUser || !db) return;
 
-            // 1. Listener Konfigurasi, Paslon, Identitas & Perolehan Suara
             onSnapshot(getConfigDocRef(), (docSnap) => {
                 if (docSnap.exists()) {
                     const d = docSnap.data();
@@ -801,7 +802,6 @@
                 setCloudIndicator('OFFLINE', 'Terputus dari Server');
             });
 
-            // 2. Listener Daftar Token Pemilih Real-Time
             onSnapshot(getTokensCollectionRef(), (querySnap) => {
                 const list = [];
                 querySnap.forEach(docItem => {
@@ -812,7 +812,6 @@
                         terpakai: Boolean(val.terpakai)
                     });
                 });
-                // Urutkan Siswa dulu lalu Guru/Karyawan, kemudian abjad kode
                 list.sort((a, b) => {
                     if (a.kategori !== b.kategori) return a.kategori === "SISWA" ? -1 : 1;
                     return a.kode.localeCompare(b.kode);
@@ -834,9 +833,7 @@
 
         function bukaModalConfigServer() {
             document.getElementById('error-config-server').classList.add('hidden');
-            if (customExternalConfig) {
-                document.getElementById('input-firebase-config-json').value = JSON.stringify(customExternalConfig, null, 2);
-            }
+            document.getElementById('input-firebase-config-json').value = JSON.stringify(getActiveFirebaseConfig() || {}, null, 2);
             document.getElementById('modal-config-server').classList.remove('hidden');
         }
 
@@ -846,7 +843,6 @@
             errEl.classList.add('hidden');
 
             try {
-                // Bersihkan jika user menyalin "const firebaseConfig = {...};"
                 const cleaned = raw.replace(/^[^{]*/, '').replace(/[^}]*$/, '');
                 const parsed = JSON.parse(cleaned);
                 if (!parsed.apiKey || !parsed.projectId) {
@@ -925,7 +921,6 @@
             btnMasuk.classList.add('opacity-70');
 
             try {
-                // Cek langsung ke server agar akurat 100% walau diakses serentak
                 const tokenSnap = await getDoc(getTokenDocRef(kode));
                 if (!tokenSnap.exists()) {
                     errText.innerText = "Kode token tidak terdaftar! Periksa kembali kartu pemilih Anda.";
@@ -1019,7 +1014,6 @@
                     const kodeAktif = pemilihSaatIni.kode;
 
                     try {
-                        // Transaksi Atomik: Mengunci token & menambah suara secara bersamaan di server
                         await runTransaction(db, async (transaction) => {
                             const tRef = getTokenDocRef(kodeAktif);
                             const cRef = getConfigDocRef();
@@ -1769,7 +1763,6 @@
             const doc = new jsPDF({ orientation: 'portrait', unit: 'mm', format: 'a4' });
             const d = getRekapData();
 
-            // Kop Surat
             doc.setFont("helvetica", "bold");
             doc.setFontSize(11);
             doc.text("ORGANISASI SISWA INTRA SEKOLAH (OSIS)", 105, 18, { align: "center" });
@@ -1783,19 +1776,16 @@
             doc.setLineWidth(0.3);
             doc.line(20, 37.5, 190, 37.5);
 
-            // Paragraf Pembuka
             doc.setFont("helvetica", "normal");
             doc.setFontSize(10.5);
             const pembuka = `Pada hari ini, ${d.tgl}, telah dilaksanakan pemungutan dan penghitungan suara Pemilihan Ketua dan Wakil Ketua OSIS Masa Bakti ${identitas.tahun} secara daring (E-Pemilos) dengan rincian hasil sebagai berikut:`;
             const splitPembuka = doc.splitTextToSize(pembuka, 170);
             doc.text(splitPembuka, 20, 46);
 
-            // Daftar Statistik DPT
             doc.text(`• Jumlah Daftar Pemilih Tetap (DPT) : ${d.totalDPT} Pemilih (${d.jmlSiswa} Siswa & ${d.jmlGuru} Guru/Karyawan)`, 24, 60);
             doc.text(`• Jumlah Suara Sah Masuk : ${d.totalSuara} Suara`, 24, 66);
             doc.text(`• Jumlah Tidak Menggunakan Hak Pilih : ${d.belumMemilih} Pemilih`, 24, 72);
 
-            // Tabel Perolehan Suara
             doc.autoTable({
                 startY: 79,
                 margin: { left: 20, right: 20 },
@@ -1825,7 +1815,6 @@
             doc.setFont("helvetica", "normal");
             doc.text("Demikian berita acara ini dibuat dengan sebenar-benarnya untuk dipergunakan sebagaimana mestinya.", 20, finalY);
 
-            // Kolom Tanda Tangan
             const ttdY = finalY + 16;
             doc.text("Mengetahui,", 55, ttdY, { align: "center" });
             doc.setFont("helvetica", "bold");
@@ -2041,7 +2030,6 @@
             if (typeof aksiKonfirmasiAktif === 'function') aksiKonfirmasiAktif();
         };
 
-        // Ekspos fungsi ke global window agar atribut onclick HTML tetap bekerja di dalam <script type="module">
         Object.assign(window, {
             bukaModalAdmin,
             verifikasiAdmin,
