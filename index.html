@@ -10,6 +10,84 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        // Definisikan logo default secara sinkron sebelum elemen <img> dirender agar tidak terjadi ReferenceError saat onerror
+        window.DEFAULT_LOGO_KAB = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340">
+                <path d="M24 22 H276 V195 C276 258 150 322 150 322 C150 322 24 258 24 195 Z" fill="#ffffff" stroke="#18181b" stroke-width="8"/>
+                <path d="M32 30 H268 V192 C268 250 150 310 150 310 C150 310 32 250 32 192 Z" fill="#93c5fd" stroke="#18181b" stroke-width="4"/>
+                <rect x="32" y="30" width="236" height="36" fill="#18181b"/>
+                <text x="150" y="54" fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="18.5" text-anchor="middle" letter-spacing="0.8">KABUPATEN SEMARANG</text>
+                <rect x="32" y="66" width="44" height="126" fill="#dc2626" stroke="#18181b" stroke-width="3"/>
+                <rect x="224" y="66" width="44" height="126" fill="#dc2626" stroke="#18181b" stroke-width="3"/>
+                <g fill="#facc15" stroke="#18181b" stroke-width="1.5">
+                    <ellipse cx="54" cy="80" rx="13" ry="5"/><ellipse cx="54" cy="94" rx="13" ry="5"/><ellipse cx="54" cy="108" rx="13" ry="5"/>
+                    <ellipse cx="54" cy="122" rx="13" ry="5"/><ellipse cx="54" cy="136" rx="13" ry="5"/><ellipse cx="54" cy="150" rx="13" ry="5"/>
+                    <ellipse cx="54" cy="164" rx="13" ry="5"/><ellipse cx="54" cy="178" rx="13" ry="5"/>
+                </g>
+                <g fill="#facc15" stroke="#18181b" stroke-width="1.5">
+                    <line x1="246" y1="74" x2="246" y2="184" stroke="#18181b" stroke-width="2.5"/>
+                    <ellipse cx="238" cy="86" rx="4" ry="8" transform="rotate(-35 238 86)"/><ellipse cx="254" cy="86" rx="4" ry="8" transform="rotate(35 254 86)"/>
+                    <ellipse cx="238" cy="104" rx="4" ry="8" transform="rotate(-35 238 104)"/><ellipse cx="254" cy="104" rx="4" ry="8" transform="rotate(35 254 104)"/>
+                    <ellipse cx="238" cy="122" rx="4" ry="8" transform="rotate(-35 238 122)"/><ellipse cx="254" cy="122" rx="4" ry="8" transform="rotate(35 254 122)"/>
+                    <ellipse cx="238" cy="140" rx="4" ry="8" transform="rotate(-35 238 140)"/><ellipse cx="254" cy="140" rx="4" ry="8" transform="rotate(35 254 140)"/>
+                    <ellipse cx="238" cy="158" rx="4" ry="8" transform="rotate(-35 238 158)"/><ellipse cx="254" cy="158" rx="4" ry="8" transform="rotate(35 254 158)"/>
+                    <ellipse cx="238" cy="176" rx="4" ry="8" transform="rotate(-35 238 176)"/><ellipse cx="254" cy="176" rx="4" ry="8" transform="rotate(35 254 176)"/>
+                </g>
+                <polygon points="76,155 110,126 142,155" fill="#16a34a" stroke="#18181b" stroke-width="2"/>
+                <polygon points="158,155 190,126 224,155" fill="#16a34a" stroke="#18181b" stroke-width="2"/>
+                <rect x="76" y="155" width="148" height="22" fill="#60a5fa"/>
+                <g stroke="#18181b" stroke-width="2.2" fill="none">
+                    <polyline points="104,177 116,118 134,118 142,177"/>
+                    <polyline points="158,177 166,118 184,118 196,177"/>
+                    <line x1="126" y1="126" x2="174" y2="126"/>
+                    <line x1="112" y1="145" x2="188" y2="145"/>
+                </g>
+                <polygon points="150,72 155,84 168,84 157,92 161,104 150,96 139,104 143,92 132,84 145,84" fill="#facc15" stroke="#18181b" stroke-width="2"/>
+                <rect x="145" y="106" width="10" height="72" rx="3" fill="#facc15" stroke="#18181b" stroke-width="2"/>
+                <path d="M32 192 H268 C264 248 150 308 150 308 C150 308 36 248 32 192 Z" fill="#15803d" stroke="#18181b" stroke-width="3"/>
+                <polygon points="36,192 264,192 150,248" fill="#facc15" stroke="#18181b" stroke-width="2"/>
+                <rect x="86" y="177" width="128" height="15" fill="#18181b"/>
+                <rect x="132" y="192" width="36" height="14" fill="#18181b"/>
+                <rect x="114" y="206" width="72" height="24" fill="#18181b"/>
+                <g fill="#ffffff">
+                    <rect x="122" y="213" width="6" height="12"/><rect x="134" y="213" width="6" height="12"/>
+                    <rect x="147" y="213" width="6" height="12"/><rect x="160" y="213" width="6" height="12"/>
+                    <rect x="172" y="213" width="6" height="12"/>
+                </g>
+            </svg>
+        `);
+
+        window.DEFAULT_LOGO_SEKOLAH = "data:image/svg+xml;utf8," + encodeURIComponent(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 340" width="300" height="340">
+                <path d="M150 12 C195 36 245 48 286 48 L272 206 C262 272 208 312 150 330 C92 312 38 272 28 206 L14 48 C55 48 105 36 150 12 Z" fill="#0d3b9e" stroke="#7dd3fc" stroke-width="11" stroke-linejoin="round"/>
+                <defs>
+                    <path id="arcText" d="M 48,108 A 112,112 0 0,1 252,108" />
+                </defs>
+                <text fill="#ffffff" font-family="Arial, sans-serif" font-weight="900" font-size="25" letter-spacing="1.5">
+                    <textPath href="#arcText" startOffset="50%" text-anchor="middle">SMP NEGERI 2</textPath>
+                </text>
+                <g fill="#facc15">
+                    <polygon points="100,82 103,89 111,89 105,94 107,101 100,97 93,101 95,94 89,89 97,89"/>
+                    <polygon points="124,69 127,76 135,76 129,81 131,88 124,84 117,88 119,81 113,76 121,76"/>
+                    <polygon points="176,69 179,76 187,76 181,81 183,88 176,84 169,88 171,81 165,76 173,76"/>
+                    <polygon points="200,82 203,89 211,89 205,94 207,101 200,97 193,101 195,94 189,89 197,89"/>
+                </g>
+                <path d="M150 56 C158 68 161 78 154 88 C158 81 154 74 150 71 C146 74 142 81 146 88 C139 78 142 68 150 56 Z" fill="#ef4444"/>
+                <circle cx="127" cy="112" r="9" fill="#f59e0b"/>
+                <circle cx="173" cy="112" r="9" fill="#dc2626"/>
+                <path d="M148 92 L106 126 L148 152 Z" fill="#f59e0b"/>
+                <path d="M152 92 L194 126 L152 152 Z" fill="#dc2626"/>
+                <path d="M102 128 L148 148 L148 205 L102 186 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                <path d="M198 128 L152 148 L152 205 L198 186 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+                <path d="M150 92 L156 196 L150 218 L144 196 Z" fill="#16a34a" stroke="#0f172a" stroke-width="1.5"/>
+                <path d="M84 194 C82 232 114 252 148 254 C122 242 104 224 98 198 Z" fill="#f59e0b"/>
+                <path d="M216 194 C218 232 186 252 152 254 C178 242 196 224 202 198 Z" fill="#f59e0b"/>
+                <path d="M72 246 Q150 274 228 246 L218 282 Q150 308 82 282 Z" fill="#fde047" stroke="#0f172a" stroke-width="2.5"/>
+                <text x="150" y="281" fill="#0f172a" font-family="Arial, sans-serif" font-weight="900" font-size="21" text-anchor="middle" letter-spacing="1">BANDUNGAN</text>
+            </svg>
+        `);
+    </script>
     <style>
         body { font-family: 'Inter', sans-serif; }
         .fade-in { animation: fadeIn 0.25s ease-out; }
@@ -36,17 +114,18 @@
 </head>
 <body class="bg-slate-100 text-slate-800 min-h-screen flex flex-col justify-between">
 
-    <!-- HEADER UTAMA -->
+    <!-- HEADER UTAMA (DENGAN LOGO KABUPATEN SEMARANG & SMPN 2 BANDUNGAN) -->
     <header class="no-print bg-gradient-to-r from-blue-950 via-blue-900 to-indigo-900 text-white shadow-md">
         <div class="max-w-6xl mx-auto px-4 py-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-3.5 text-center sm:text-left">
-                <div class="bg-white/10 p-2.5 rounded-2xl border border-white/20">
-                    <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-                    </svg>
+            <div class="flex items-center gap-3 text-center sm:text-left">
+                <div class="flex items-center gap-2 bg-white/10 px-2.5 py-1.5 rounded-2xl border border-white/20 shrink-0">
+                    <img id="header-logo-kab" src="https://placehold.co/88x96/1e3a8a/ffffff?text=KAB" onerror="this.onerror=null; this.src=window.DEFAULT_LOGO_KAB;" alt="Logo Kabupaten Semarang" class="w-10 h-11 sm:w-11 sm:h-12 object-contain drop-shadow">
+                    <div class="w-px h-8 bg-white/20"></div>
+                    <img id="header-logo-img" src="https://placehold.co/88x96/1e3a8a/ffffff?text=SMPN2" onerror="this.onerror=null; this.src=window.DEFAULT_LOGO_SEKOLAH;" alt="Logo SMPN 2 Bandungan" class="w-10 h-11 sm:w-11 sm:h-12 object-contain drop-shadow">
                 </div>
                 <div>
-                    <h1 id="header-sekolah" class="text-lg sm:text-xl font-extrabold tracking-tight uppercase">PEMILOS SMPN 2 BANDUNGAN</h1>
+                    <div class="text-[10px] sm:text-xs font-bold tracking-wider text-amber-300 uppercase">Pemerintah Kabupaten Semarang &bull; Dinas Pendidikan</div>
+                    <h1 id="header-sekolah" class="text-lg sm:text-xl font-extrabold tracking-tight uppercase leading-tight">PEMILOS SMPN 2 BANDUNGAN</h1>
                     <p id="header-subjudul" class="text-xs sm:text-sm text-blue-200">Pemilihan Ketua &amp; Wakil Ketua OSIS Masa Bakti 2026/2027</p>
                 </div>
             </div>
@@ -77,10 +156,10 @@
         <section id="view-login" class="fade-in max-w-md mx-auto">
             <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-6 sm:p-8">
                 <div class="text-center mb-6">
-                    <div class="w-14 h-14 bg-blue-50 text-blue-700 rounded-2xl flex items-center justify-center mx-auto mb-3 border border-blue-100">
-                        <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
-                        </svg>
+                    <div class="inline-flex items-center justify-center gap-3.5 bg-slate-50 px-5 py-3 rounded-2xl mx-auto mb-3 border border-slate-200 shadow-xs">
+                        <img id="login-logo-kab" src="https://placehold.co/88x96/1e3a8a/ffffff?text=KAB" onerror="this.onerror=null; this.src=window.DEFAULT_LOGO_KAB;" alt="Logo Kabupaten Semarang" class="w-14 h-16 object-contain">
+                        <div class="w-px h-12 bg-slate-200"></div>
+                        <img id="login-logo-img" src="https://placehold.co/88x96/1e3a8a/ffffff?text=SMPN2" onerror="this.onerror=null; this.src=window.DEFAULT_LOGO_SEKOLAH;" alt="Logo SMPN 2 Bandungan" class="w-14 h-16 object-contain">
                     </div>
                     <h2 class="text-xl font-extrabold text-slate-900">Bilik Suara Digital</h2>
                     <p class="text-sm text-slate-500 mt-1">Masukkan kode token pada kartu pemilih Anda untuk memberikan suara.</p>
@@ -226,6 +305,24 @@
                     <!-- Identitas Sekolah & Kop -->
                     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 space-y-4">
                         <h3 class="text-base font-extrabold text-slate-900 border-b border-slate-100 pb-3">Identitas Sekolah &amp; Kop Berita Acara</h3>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex items-center gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <img id="prev-logo-kab" src="https://placehold.co/88x96/1e3a8a/ffffff?text=KAB" onerror="this.onerror=null; this.src=window.DEFAULT_LOGO_KAB;" alt="Logo Kabupaten" class="w-12 h-14 object-contain bg-white p-1 rounded-lg border border-slate-200 shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Logo Kab. Semarang:</label>
+                                    <input type="file" accept="image/*" onchange="prosesUploadLogoKabupaten(event)"
+                                        class="block w-full text-[10px] text-slate-500 file:mr-1.5 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[10px] file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+                                <img id="prev-logo-sekolah" src="https://placehold.co/88x96/1e3a8a/ffffff?text=SMPN2" onerror="this.onerror=null; this.src=window.DEFAULT_LOGO_SEKOLAH;" alt="Logo Sekolah" class="w-12 h-14 object-contain bg-white p-1 rounded-lg border border-slate-200 shrink-0">
+                                <div class="flex-1 min-w-0">
+                                    <label class="block text-[11px] font-bold text-slate-700 mb-1">Logo Sekolah:</label>
+                                    <input type="file" accept="image/*" onchange="prosesUploadLogoSekolah(event)"
+                                        class="block w-full text-[10px] text-slate-500 file:mr-1.5 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[10px] file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100 cursor-pointer">
+                                </div>
+                            </div>
+                        </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Sekolah / Judul Utama</label>
                             <input type="text" id="set-sekolah" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm font-semibold focus:border-blue-600 focus:outline-none">
@@ -425,7 +522,7 @@
     <!-- FOOTER -->
     <footer class="no-print bg-white border-t border-slate-200 mt-10">
         <div class="max-w-6xl mx-auto px-4 py-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-            <span>Sistem Pemilihan Ketua &amp; Wakil Ketua OSIS (E-Pemilos)</span>
+            <span>Sistem Pemilihan Ketua &amp; Wakil Ketua OSIS (E-Pemilos) &bull; SMPN 2 Bandungan</span>
             <span>Jujur &bull; Adil &bull; Langsung &bull; Rahasia</span>
         </div>
     </footer>
@@ -556,6 +653,10 @@
             collection, runTransaction, writeBatch, getDocs
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
+        // Referensi langsung ke konstanta logo yang sudah didefinisikan secara sinkron di <head>
+        const DEFAULT_LOGO_KAB = window.DEFAULT_LOGO_KAB;
+        const DEFAULT_LOGO_SEKOLAH = window.DEFAULT_LOGO_SEKOLAH;
+
         const DEFAULT_PASLON = [
             {
                 no: 1,
@@ -616,7 +717,9 @@
             tahun: "2026/2027",
             pembina: "Drs. H. Sutrisno, M.Pd.",
             nip: "19750412 200003 1 004",
-            ketuaPanitia: "Rizky Pratama"
+            ketuaPanitia: "Rizky Pratama",
+            logo: "",
+            logoKab: ""
         };
 
         let pemilihSaatIni = null;
@@ -631,7 +734,7 @@
         let isCloudReady = false;
         let customExternalConfig = null;
 
-        // Konfigurasi Firebase Resmi SMPN 2 BANDUNGAN (Siap Upload ke GitHub / Netlify)
+        // Konfigurasi Firebase Resmi SMPN 2 BANDUNGAN
         const NETLIFY_FIREBASE_CONFIG = {
             apiKey: "AIzaSyAxIQJSDLSOw4P8Qhtsr7XLxbJZWT6TuIc",
             authDomain: "smpn2bandungan-c61ff.firebaseapp.com",
@@ -868,9 +971,40 @@
         // =========================================================
         // HALAMAN DEPAN & VERIFIKASI TOKEN REAL-TIME
         // =========================================================
+        function getActiveLogoSrc() {
+            if (identitas.logo && identitas.logo.startsWith('data:image')) {
+                return identitas.logo;
+            }
+            return DEFAULT_LOGO_SEKOLAH;
+        }
+
+        function getActiveLogoKabSrc() {
+            if (identitas.logoKab && identitas.logoKab.startsWith('data:image')) {
+                return identitas.logoKab;
+            }
+            return DEFAULT_LOGO_KAB;
+        }
+
         function perbaruiTampilanDepan() {
             document.getElementById('header-sekolah').innerText = identitas.sekolah;
             document.getElementById('header-subjudul').innerText = `Pemilihan Ketua & Wakil Ketua OSIS Masa Bakti ${identitas.tahun}`;
+            const logoSrc = getActiveLogoSrc();
+            const logoKabSrc = getActiveLogoKabSrc();
+
+            const hLogo = document.getElementById('header-logo-img');
+            const lLogo = document.getElementById('login-logo-img');
+            const pLogo = document.getElementById('prev-logo-sekolah');
+            if (hLogo) hLogo.src = logoSrc;
+            if (lLogo) lLogo.src = logoSrc;
+            if (pLogo) pLogo.src = logoSrc;
+
+            const hKab = document.getElementById('header-logo-kab');
+            const lKab = document.getElementById('login-logo-kab');
+            const pKab = document.getElementById('prev-logo-kab');
+            if (hKab) hKab.src = logoKabSrc;
+            if (lKab) lKab.src = logoKabSrc;
+            if (pKab) pKab.src = logoKabSrc;
+
             const headerBadge = document.getElementById('header-status-badge');
             const loginStatusTeks = document.getElementById('login-status-teks');
             const wrapHasilPublik = document.getElementById('wrap-btn-hasil-publik');
@@ -1100,6 +1234,10 @@
             document.getElementById('set-pembina').value = identitas.pembina;
             document.getElementById('set-nip').value = identitas.nip;
             document.getElementById('set-ketua-panitia').value = identitas.ketuaPanitia;
+            const pLogo = document.getElementById('prev-logo-sekolah');
+            if (pLogo) pLogo.src = getActiveLogoSrc();
+            const pKab = document.getElementById('prev-logo-kab');
+            if (pKab) pKab.src = getActiveLogoKabSrc();
             document.getElementById('msg-ubah-sandi').classList.add('hidden');
 
             perbaruiLabelTabToken();
@@ -1183,14 +1321,14 @@
                     else { if (h > maxDim) { w = Math.round(w * (maxDim / h)); h = maxDim; } }
                     canvas.width = w; canvas.height = h;
                     canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-                    const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.75);
-                    dataPaslon[idx].foto = compressedDataUrl;
-                    document.getElementById(`prev-foto-${idx}`).src = compressedDataUrl;
+                    const compressed = canvas.toDataURL('image/jpeg', 0.8);
+                    dataPaslon[idx].foto = compressed;
+                    document.getElementById(`prev-foto-${idx}`).src = compressed;
 
                     if (currentUser && db) {
                         await updateDoc(getConfigDocRef(), { dataPaslon: dataPaslon });
                     }
-                    tampilkanToast(`Foto Paslon 0${dataPaslon[idx].no} berhasil disinkronkan ke server!`);
+                    tampilkanToast(`Foto Paslon 0${idx + 1} diperbarui & disinkronkan ke server!`);
                 };
                 img.src = e.target.result;
             };
@@ -1199,14 +1337,71 @@
 
         async function simpanSemuaPaslon() {
             dataPaslon.forEach((p, idx) => {
-                p.nama = document.getElementById(`edit-nama-${idx}`).value.trim() || p.nama;
-                p.visi = document.getElementById(`edit-visi-${idx}`).value.trim() || p.visi;
-                p.misi = document.getElementById(`edit-misi-${idx}`).value.trim() || p.misi;
+                const n = document.getElementById(`edit-nama-${idx}`).value.trim();
+                const v = document.getElementById(`edit-visi-${idx}`).value.trim();
+                const m = document.getElementById(`edit-misi-${idx}`).value.trim();
+                if (n) p.nama = n;
+                if (v) p.visi = v;
+                if (m) p.misi = m;
             });
             if (currentUser && db) {
                 await updateDoc(getConfigDocRef(), { dataPaslon: dataPaslon });
             }
-            tampilkanToast("Data 3 pasangan calon berhasil disimpan ke server online!");
+            tampilkanToast("Data seluruh pasangan calon berhasil disimpan ke server!");
+        }
+
+        function prosesUploadLogoKabupaten(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = async function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 220;
+                    let w = img.width, h = img.height;
+                    if (w > h) { if (w > maxDim) { h = Math.round(h * (maxDim / w)); w = maxDim; } }
+                    else { if (h > maxDim) { w = Math.round(w * (maxDim / h)); h = maxDim; } }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    identitas.logoKab = canvas.toDataURL('image/png');
+                    perbaruiTampilanDepan();
+
+                    if (currentUser && db) {
+                        await updateDoc(getConfigDocRef(), { identitas: identitas });
+                    }
+                    tampilkanToast("Logo Kabupaten Semarang diperbarui & disinkronkan ke server!");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function prosesUploadLogoSekolah(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = async function() {
+                    const canvas = document.createElement('canvas');
+                    const maxDim = 220;
+                    let w = img.width, h = img.height;
+                    if (w > h) { if (w > maxDim) { h = Math.round(h * (maxDim / w)); w = maxDim; } }
+                    else { if (h > maxDim) { w = Math.round(w * (maxDim / h)); h = maxDim; } }
+                    canvas.width = w; canvas.height = h;
+                    canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+                    identitas.logo = canvas.toDataURL('image/png');
+                    perbaruiTampilanDepan();
+
+                    if (currentUser && db) {
+                        await updateDoc(getConfigDocRef(), { identitas: identitas });
+                    }
+                    tampilkanToast("Logo sekolah berhasil diperbarui & disinkronkan ke server!");
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
         }
 
         async function simpanIdentitas() {
@@ -1604,7 +1799,7 @@
                 doc.text(`KARTU TOKEN PEMILOS (${identitas.tahun}) - ${identitas.sekolah.toUpperCase()}`, 105, 13, { align: "center" });
                 doc.setFont("helvetica", "normal");
                 doc.setFontSize(8.5);
-                doc.text(`Total Kartu: ${listCetak.length} | Halaman ${pageNum} dari ${totalPages}`, 105, 18.5, { align: "center" });
+                doc.text(`PEMERINTAH KABUPATEN SEMARANG | Total: ${listCetak.length} Kartu | Hal. ${pageNum}/${totalPages}`, 105, 18.5, { align: "center" });
                 doc.setLineWidth(0.4);
                 doc.line(marginX, 21, 210 - marginX, 21);
             }
@@ -1678,7 +1873,8 @@
                 <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
                 <head><meta charset="utf-8"><title>Kartu Token Pemilos</title></head>
                 <body style="font-family:Arial,sans-serif;">
-                    <h2 style="text-align:center; margin-bottom:4px;">KARTU TOKEN PEMILIHAN KETUA &amp; WAKIL KETUA OSIS</h2>
+                    <div style="text-align:center; font-size:10pt; font-weight:bold;">PEMERINTAH KABUPATEN SEMARANG &bull; DINAS PENDIDIKAN</div>
+                    <h2 style="text-align:center; margin:2px 0 4px;">KARTU TOKEN PEMILIHAN KETUA &amp; WAKIL KETUA OSIS</h2>
                     <h3 style="text-align:center; margin-top:0;">${identitas.sekolah} &bull; MASA BAKTI ${identitas.tahun}</h3>
                     <table style="width:100%; border-collapse:separate; border-spacing:6px;">${rowsHTML}</table>
                 </body>
@@ -1710,6 +1906,7 @@
                 <head><meta charset="UTF-8"></head>
                 <body>
                     <table>
+                        <tr><td colspan="4" style="font-weight:bold; font-size:11pt;">PEMERINTAH KABUPATEN SEMARANG</td></tr>
                         <tr><td colspan="4" style="font-weight:bold; font-size:14pt;">DAFTAR TOKEN PEMILOS (${identitas.tahun}) - ${identitas.sekolah}</td></tr>
                         <tr><td colspan="4"></td></tr>
                         <tr style="background-color:#dbeafe; font-weight:bold;">
@@ -1764,17 +1961,19 @@
             const d = getRekapData();
 
             doc.setFont("helvetica", "bold");
-            doc.setFontSize(11);
-            doc.text("ORGANISASI SISWA INTRA SEKOLAH (OSIS)", 105, 18, { align: "center" });
-            doc.setFontSize(15);
-            doc.text(identitas.sekolah.toUpperCase(), 105, 25, { align: "center" });
             doc.setFontSize(10.5);
-            doc.text(`BERITA ACARA REKAPITULASI SUARA PEMILOS MASA BAKTI ${identitas.tahun}`, 105, 32, { align: "center" });
+            doc.text("PEMERINTAH KABUPATEN SEMARANG", 105, 14, { align: "center" });
+            doc.setFontSize(10);
+            doc.text("ORGANISASI SISWA INTRA SEKOLAH (OSIS)", 105, 19.5, { align: "center" });
+            doc.setFontSize(14.5);
+            doc.text(identitas.sekolah.toUpperCase(), 105, 26, { align: "center" });
+            doc.setFontSize(10);
+            doc.text(`BERITA ACARA REKAPITULASI SUARA PEMILOS MASA BAKTI ${identitas.tahun}`, 105, 32.5, { align: "center" });
 
             doc.setLineWidth(0.8);
-            doc.line(20, 36, 190, 36);
+            doc.line(20, 36.5, 190, 36.5);
             doc.setLineWidth(0.3);
-            doc.line(20, 37.5, 190, 37.5);
+            doc.line(20, 38, 190, 38);
 
             doc.setFont("helvetica", "normal");
             doc.setFontSize(10.5);
@@ -1851,11 +2050,22 @@
                 : ``;
 
             return `
-                <div style="text-align:center; border-bottom:3px double #000; padding-bottom:10px; margin-bottom:20px;">
-                    <div style="font-size:11pt; font-weight:bold;">ORGANISASI SISWA INTRA SEKOLAH (OSIS)</div>
-                    <h2 style="margin:4px 0; font-size:16pt; text-transform:uppercase;">${identitas.sekolah}</h2>
-                    <h3 style="margin:4px 0 0; font-size:12pt; text-transform:uppercase;">BERITA ACARA REKAPITULASI PERHITUNGAN SUARA<br>PEMILIHAN KETUA DAN WAKIL KETUA OSIS MASA BAKTI ${identitas.tahun}</h3>
-                </div>
+                <table style="width:100%; border-bottom:3px double #000; padding-bottom:10px; margin-bottom:20px; border-collapse:collapse;">
+                    <tr>
+                        <td style="width:14%; text-align:center; vertical-align:middle; border:none;">
+                            <img src="${getActiveLogoKabSrc()}" style="width:62px; height:70px; object-fit:contain;" alt="Logo Kab. Semarang">
+                        </td>
+                        <td style="width:72%; text-align:center; vertical-align:middle; border:none;">
+                            <div style="font-size:11pt; font-weight:bold; letter-spacing:0.5px;">PEMERINTAH KABUPATEN SEMARANG</div>
+                            <div style="font-size:10.5pt; font-weight:bold;">ORGANISASI SISWA INTRA SEKOLAH (OSIS)</div>
+                            <h2 style="margin:3px 0; font-size:15pt; text-transform:uppercase;">${identitas.sekolah}</h2>
+                            <div style="font-size:11pt; font-weight:bold; text-transform:uppercase;">BERITA ACARA REKAPITULASI PERHITUNGAN SUARA<br>PEMILIHAN KETUA &amp; WAKIL KETUA OSIS MASA BAKTI ${identitas.tahun}</div>
+                        </td>
+                        <td style="width:14%; text-align:center; vertical-align:middle; border:none;">
+                            <img src="${getActiveLogoSrc()}" style="width:62px; height:70px; object-fit:contain;" alt="Logo SMPN 2 Bandungan">
+                        </td>
+                    </tr>
+                </table>
                 <p style="line-height:1.6; text-align:justify; font-size:11pt;">
                     Pada hari ini, <strong>${d.tgl}</strong>, telah dilaksanakan pemungutan dan penghitungan suara Pemilihan Ketua dan Wakil Ketua OSIS Masa Bakti <strong>${identitas.tahun}</strong> secara daring (E-Pemilos) dengan rincian sebagai berikut:
                 </p>
@@ -1925,6 +2135,7 @@
                 <head><meta charset="UTF-8"></head>
                 <body>
                     <table>
+                        <tr><td colspan="4" style="font-weight:bold; font-size:11pt;">PEMERINTAH KABUPATEN SEMARANG</td></tr>
                         <tr><td colspan="4" style="font-weight:bold; font-size:14pt;">REKAPITULASI HASIL PEMILOS MASA BAKTI ${identitas.tahun} - ${identitas.sekolah}</td></tr>
                         <tr><td colspan="4">Tanggal: ${d.tgl}</td></tr>
                         <tr><td colspan="4"></td></tr>
@@ -1956,7 +2167,8 @@
             const listCetak = getFilteredTokens();
             let html = `
                 <div style="text-align:center; border-bottom:2px solid #000; padding-bottom:8px; margin-bottom:14px;">
-                    <h2 style="margin:0; font-size:16px; text-transform:uppercase; font-weight:800;">KARTU TOKEN PEMILIHAN KETUA &amp; WAKIL KETUA OSIS</h2>
+                    <div style="font-size:11px; font-weight:bold;">PEMERINTAH KABUPATEN SEMARANG</div>
+                    <h2 style="margin:2px 0 0; font-size:16px; text-transform:uppercase; font-weight:800;">KARTU TOKEN PEMILIHAN KETUA &amp; WAKIL KETUA OSIS</h2>
                     <p style="margin:3px 0 0; font-size:12px; font-weight:bold;">${identitas.sekolah} &bull; MASA BAKTI ${identitas.tahun}</p>
                 </div>
                 <div style="display:grid; grid-template-columns:repeat(4, 1fr); gap:8px;">
@@ -2041,6 +2253,8 @@
             kembaliKeDepan,
             tampilkanHasilPublik,
             prosesUploadFoto,
+            prosesUploadLogoKabupaten,
+            prosesUploadLogoSekolah,
             simpanSemuaPaslon,
             simpanIdentitas,
             ubahKataSandiAdmin,
